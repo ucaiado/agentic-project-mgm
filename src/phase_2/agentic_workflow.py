@@ -117,7 +117,17 @@ persona_program_manager = (
 knowledge_program_manager = (
     "Features of a product are defined by organizing similar user "
     "stories into cohesive groups. "
-    "Number each feature: 1. Feature Name:..., 2. Feature Name:..., etc. "
+    "Number each feature and provide ALL FOUR FIELDS with non-empty content:\n\n"
+    "1. Feature Name: [clear title]\n"
+    "   Description: [brief explanation - at least one sentence]\n"
+    "   Key Functionality: [specific capabilities]\n"
+    "   User Benefit: [value for user]\n\n"
+    "Example:\n"
+    "1. Feature Name: Email Classification\n"
+    "   Description: Automatically categorizes incoming emails using AI analysis.\n"
+    "   Key Functionality: Analyzes content and assigns categories.\n"
+    "   User Benefit: Reduces manual sorting time.\n\n"
+    "IMPORTANT: Every feature MUST have all four fields filled with actual text.\n\n"
     "Define numbered features for the product spec below: "
 )
 knowledge_program_manager += product_spec
@@ -154,11 +164,16 @@ persona_program_manager_eval = (
 criteria_pgm = (
     "The answer should be numbered product features that follow the following structure: "
     "1. Feature Name: A clear, concise title that identifies the capability\n"
-    "   Description: A brief explanation of what the feature does and its purpose\n"
-    "   Key Functionality: The specific capabilities or actions the feature provides\n"
-    "   User Benefit: How this feature creates value for the user\n"
+    "   Description: A brief explanation of what the feature does and its purpose "
+    "(MUST contain at least one complete sentence)\n"
+    "   Key Functionality: The specific capabilities or actions the feature provides "
+    "(MUST contain at least one complete sentence)\n"
+    "   User Benefit: How this feature creates value for the user "
+    "(MUST contain at least one complete sentence)\n"
     "2. Feature Name: ...\n"
-    "Each feature must be numbered sequentially."
+    "Each feature must be numbered sequentially.\n\n"
+    "CRITICAL: Reject if ANY field (Description, Key Functionality, User Benefit) "
+    "is empty or contains only the field label without actual content."
 )
 program_manager_evaluation_agent = EvaluationAgent(
     openai_api_key=openai_api_key,
@@ -176,7 +191,23 @@ persona_dev_engineer = (
 knowledge_dev_engineer = (
     "Development tasks are defined by identifying what needs to be "
     "built to implement each user story. "
-    "Number each task: 1. Task ID:..., 2. Task ID:..., etc. "
+    "Number each task and provide ALL SEVEN FIELDS with non-empty content:\n\n"
+    "1. Task ID: [unique identifier]\n"
+    "   Task Title: [brief description of the work]\n"
+    "   Related User Story: [reference to parent story]\n"
+    "   Description: [detailed technical explanation]\n"
+    "   Acceptance Criteria: [completion requirements]\n"
+    "   Estimated Effort: [time/complexity]\n"
+    "   Dependencies: [prerequisite tasks or None]\n\n"
+    "Example:\n"
+    "1. Task ID: ER-001\n"
+    "   Task Title: Implement SMTP/IMAP Integration\n"
+    "   Related User Story: Email ingestion for routing system\n"
+    "   Description: Build email service connectors for real-time retrieval.\n"
+    "   Acceptance Criteria: Successfully connect and extract metadata.\n"
+    "   Estimated Effort: 2 weeks\n"
+    "   Dependencies: None\n\n"
+    "IMPORTANT: Every task MUST have all seven fields filled with actual text.\n\n"
     "Define numbered tasks for the product spec below: "
 )
 knowledge_dev_engineer += product_spec
@@ -215,14 +246,18 @@ persona_dev_engineer_eval = (
 criteria_dev = (
     "The answer should be numbered tasks following this exact structure: "
     "1. Task ID: A unique identifier for tracking purposes\n"
-    "   Task Title: Brief description of the specific development work\n"
+    "   Task Title: Brief description of the specific development work "
+    "(MUST be present and non-empty)\n"
     "   Related User Story: Reference to the parent user story\n"
-    "   Description: Detailed explanation of the technical work required\n"
+    "   Description: Detailed explanation of the technical work required "
+    "(MUST contain at least one complete sentence)\n"
     "   Acceptance Criteria: Specific requirements that must be met for completion\n"
     "   Estimated Effort: Time or complexity estimation\n"
     "   Dependencies: Any tasks that must be completed first\n"
     "2. Task ID: ...\n"
-    "Each task must be numbered sequentially."
+    "Each task must be numbered sequentially.\n\n"
+    "CRITICAL: Reject if 'Task Title:' or 'Description:' fields are missing or empty. "
+    "All seven fields must be present with actual content."
 )
 development_engineer_evaluation_agent = EvaluationAgent(
     openai_api_key=openai_api_key,
@@ -364,8 +399,9 @@ clean_steps = [re.sub(r'^\d+\.\s*', '', step) for step in workflow_steps]
 steps_text = "\n".join(f"{i}. {step}" for i, step in enumerate(clean_steps, 1))
 print_in_box(steps_text, f"Extracted {len(workflow_steps)} Steps")
 
-# 3. Initialize completed steps list
+# 3. Initialize completed steps list and failure tracking
 completed_steps = []
+evaluation_failures = []
 
 # 4. Loop through workflow steps
 for i, step in enumerate(workflow_steps, 1):
@@ -384,11 +420,20 @@ for i, step in enumerate(workflow_steps, 1):
         "Routing Decision"
     )
 
-    # d. Display evaluation info
+    # d. Display evaluation info with evaluator message (Opção C)
+    eval_message = route_result['evaluation_message']
     if route_result['evaluation_success']:
-        eval_msg = f"Solution accepted after {route_result['evaluation_iterations']} iteration(s)"
+        eval_msg = (
+            f"Solution accepted after {route_result['evaluation_iterations']} iteration(s). "
+            f"The evaluator responded: \"{eval_message}\""
+        )
     else:
-        eval_msg = f"FAILED: Solution not accepted after {route_result['evaluation_iterations']} iterations"
+        eval_msg = (
+            f"FAILED: Solution not accepted after {route_result['evaluation_iterations']} iteration(s). "
+            f"The evaluator responded: \"{eval_message}\""
+        )
+        # Track failure
+        evaluation_failures.append(f"Step {i}: {step_clean}")
     print_in_box(eval_msg, "EvaluationAgent")
 
     # e. Store result
@@ -413,7 +458,16 @@ for i, step_result in enumerate(completed_steps, 1):
     body = f"Step: {workflow_steps[i-1]}\n\n{step_result}"
     print_in_box(body, title)
 
-print_in_box(
-    "All components generated successfully",
-    "FINAL OUTPUT - Email Router Project Plan"
-)
+# Display final status with failure information if applicable
+if evaluation_failures:
+    failure_list = "\n".join(f"- {f}" for f in evaluation_failures)
+    final_msg = (
+        f"WORKFLOW COMPLETED WITH FAILURES\n\n"
+        f"The following steps failed evaluation:\n{failure_list}"
+    )
+    final_title = "FINAL OUTPUT - Email Router Project Plan (WITH ISSUES)"
+else:
+    final_msg = "All components generated successfully"
+    final_title = "FINAL OUTPUT - Email Router Project Plan"
+
+print_in_box(final_msg, final_title)

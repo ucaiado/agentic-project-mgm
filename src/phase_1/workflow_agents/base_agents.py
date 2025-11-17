@@ -481,10 +481,10 @@ class EvaluationAgent:
                 # Loop continues with updated prompt_to_evaluate
 
         # TODO: 7 - Return a dictionary containing the final response,
-        # evaluation, and number of iterations
+        # evaluation (last message), and number of iterations
         return {
             "final_response": response_from_worker,
-            "evaluation": evaluation,
+            "evaluation": evaluation,  # This is the LAST evaluation message
             "iterations": i + 1
         }
 
@@ -585,7 +585,8 @@ class RoutingAgent:
             "agent": best_agent['name'],
             "score": best_score,
             "evaluation_iterations": eval_result["iterations"],
-            "evaluation_success": eval_result["evaluation"].lower().startswith("yes")
+            "evaluation_success": eval_result["evaluation"].lower().startswith("yes"),
+            "evaluation_message": eval_result["evaluation"]  # Include last evaluation message
         }
 
 
