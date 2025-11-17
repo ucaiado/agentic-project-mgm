@@ -1,0 +1,23 @@
+services:
+  agentic-workflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentic-workflow
+    working_dir: /app
+    volumes:
+      # Map local code to container for live development
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./scripts:/app/scripts
+      - ./docs:/app/docs
+      - ./.pylintrc:/app/.pylintrc
+      # Map .env from parent directory
+      - ../.env:/app/.env:ro
+    environment:
+      - PYTHONPATH=/app
+    stdin_open: true
+    tty: true
+    mem_limit: 10G
+    mem_reservation: 2G
+    cpus: 2
