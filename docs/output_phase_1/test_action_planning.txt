@@ -8,8 +8,9 @@
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ╔═════════════════════════════════════════════════[ Extracted Steps ]══════════════════════════════════════════════════╗
-║ 1. 2. Break down user stories into features                                                                          ║
-║ 2. 3. Create technical tasks from features                                                                           ║
+║ 1. Write user stories from product requirements                                                                      ║
+║ 2. Break down user stories into features                                                                             ║
+║ 3. Create technical tasks from features                                                                              ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ╔══════════════════════════════════════════════════[ Test Prompt 2 ]═══════════════════════════════════════════════════╗
@@ -17,12 +18,12 @@
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ╔═════════════════════════════════════════════════[ Extracted Steps ]══════════════════════════════════════════════════╗
-║ 1. 1. Write unit tests for new features                                                                              ║
-║ 2. 2. Implement code for features                                                                                    ║
-║ 3. 3. Run code review process                                                                                        ║
-║ 4. 4. Deploy to staging environment                                                                                  ║
-║ 5. 5. Run integration tests                                                                                          ║
-║ 6. 6. Deploy to production                                                                                           ║
+║ 1. Write unit tests for new features                                                                                 ║
+║ 2. Implement code for features                                                                                       ║
+║ 3. Run code review process                                                                                           ║
+║ 4. Deploy to staging environment                                                                                     ║
+║ 5. Run integration tests                                                                                             ║
+║ 6. Deploy to production                                                                                              ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ╔══════════════════════════════════════════════════[ Test Prompt 3 ]═══════════════════════════════════════════════════╗
@@ -30,11 +31,10 @@
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ╔═════════════════════════════════════════════════[ Extracted Steps ]══════════════════════════════════════════════════╗
-║ 1. The steps to set up documentation for a new API are:                                                              ║
-║ 2. 1. Write user stories from product requirements                                                                   ║
-║ 3. 2. Break down user stories into features                                                                          ║
-║ 4. 3. Create technical tasks from features                                                                           ║
-║ 5. 11. Create API documentation                                                                                      ║
+║ 1. Write user stories from product requirements                                                                      ║
+║ 2. Break down user stories into features                                                                             ║
+║ 3. Create technical tasks from features                                                                              ║
+║ 4. Create API documentation                                                                                          ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ╔════════════════════════════════════════════════[ Planning Mechanism ]════════════════════════════════════════════════╗
@@ -48,6 +48,6 @@
 ║ possible request to specific steps. The agent understands context and selects only what's needed.                    ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-real	0m6.977s
-user	0m2.066s
-sys	0m0.092s
+real	0m6.516s
+user	0m1.982s
+sys	0m0.144s

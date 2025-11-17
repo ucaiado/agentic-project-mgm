@@ -8,10 +8,10 @@
 ╔══════════════════════════════════════════════════[ Test Prompt 1 ]═══════════════════════════════════════════════════╗
 ║ Tell me about the history of Rome, Texas                                                                             ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-[Router] Agent 'texas agent' similarity: 0.386
-[Router] Agent 'europe agent' similarity: 0.165
-[Router] Agent 'math agent' similarity: 0.003
-[Router] Best agent: texas agent (score=0.386)
+
+╔═════════════════════════════════════════════════[ Routing Decision ]═════════════════════════════════════════════════╗
+║ Agent: texas agent (score: 0.386)                                                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ╔══════════════════════════════════════════════[ Routed Agent Response ]═══════════════════════════════════════════════╗
 ║ Rome, Texas is a small unincorporated community located in Fannin County. It was established in the mid-19th century ║
@@ -25,32 +25,30 @@
 ╔══════════════════════════════════════════════════[ Test Prompt 2 ]═══════════════════════════════════════════════════╗
 ║ Tell me about the history of Rome, Italy                                                                             ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-[Router] Agent 'texas agent' similarity: 0.144
-[Router] Agent 'europe agent' similarity: 0.288
-[Router] Agent 'math agent' similarity: 0.032
-[Router] Best agent: europe agent (score=0.288)
+
+╔═════════════════════════════════════════════════[ Routing Decision ]═════════════════════════════════════════════════╗
+║ Agent: europe agent (score: 0.288)                                                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ╔══════════════════════════════════════════════[ Routed Agent Response ]═══════════════════════════════════════════════╗
 ║ Rome, Italy, has a rich and extensive history that dates back over 2,800 years. It was founded in the 8th century BC ║
 ║ and grew to become the capital of the Roman Kingdom, Roman Republic, and Roman Empire. Rome was a major center of    ║
 ║ power, culture, and civilization in ancient times, known for its advancements in art, architecture, engineering, and ║
 ║ military conquests.                                                                                                  ║
-║ The Roman Republic was established in 509 BC, marking the beginning of Rome's republican era. During this time, Rome ║
-║ expanded its territory through military conquests and established itself as a dominant force in the Mediterranean    ║
-║ region. The republic faced internal conflicts, including the struggle between the patrician and plebeian classes, as ║
-║ well as external threats from rival powers such as Carthage.                                                         ║
-║ In 27 BC, Rome transitioned from a republic to an empire with the rise of Augustus Caesar as the first Roman         ║
-║ Emperor. The Roman Empire reached its peak during the 2nd century AD, encompassing a vast territory that stretched   ║
-║ from Britain to the Middle East. Rome's influence extended across Europe, North Africa, and Western Asia, shaping    ║
-║ the culture, politics, and infrastructure of the regions it conquered.                                               ║
-║ The decline of the Roman Empire began in the 3rd century AD, marked by political instability, economic challenges,   ║
-║ and invasions by barbarian tribes. In 476 AD, the last Roman Emperor in the West was deposed, traditionally          ║
-║ considered the end of the Western Roman Empire. However, the Eastern Roman Empire, known as the Byzantine Empire,    ║
-║ continued to exist for nearly another thousand years with its capital in Constantinople (modern-day Istanbul).       ║
-║ Rome's legacy as a center of power and civilization endured long after the fall of the Western Roman Empire. The     ║
-║ city remained an important religious, cultural, and political center throughout the Middle Ages and the Renaissance. ║
-║ Today, Rome is the capital of Italy and a global center of art, history, and tourism, attracting millions of         ║
-║ visitors each year to explore its ancient ruins, museums, and landmarks.                                             ║
+║ The Roman Republic was established in 509 BC, marking the beginning of a period of republican rule in Rome. During   ║
+║ this time, Rome expanded its territory through military conquests and established itself as a dominant force in the  ║
+║ Mediterranean region.                                                                                                ║
+║ In 27 BC, the Roman Republic transitioned into the Roman Empire with the rise of Augustus Caesar as the first Roman  ║
+║ Emperor. The Roman Empire reached its peak in the 2nd century AD, encompassing a vast territory that stretched from  ║
+║ Britain to the Middle East.                                                                                          ║
+║ Rome's decline began in the 3rd century AD due to internal strife, economic instability, and invasions by barbarian  ║
+║ tribes. The Western Roman Empire eventually fell in 476 AD when the Germanic chieftain Odoacer deposed the last      ║
+║ Roman Emperor, Romulus Augustulus.                                                                                   ║
+║ After the fall of the Western Roman Empire, Rome went through a period of decline and fragmentation. It was later    ║
+║ ruled by various kingdoms and empires, including the Byzantine Empire and the Holy Roman Empire.                     ║
+║ In the 19th century, Italy was unified as a single nation-state, with Rome being declared the capital of the Kingdom ║
+║ of Italy in 1871. Today, Rome is known for its historical landmarks, such as the Colosseum, Roman Forum, and         ║
+║ Pantheon, which attract millions of tourists from around the world.                                                  ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ================================================================================
@@ -58,10 +56,10 @@
 ╔══════════════════════════════════════════════════[ Test Prompt 3 ]═══════════════════════════════════════════════════╗
 ║ One story takes 2 days, and there are 20 stories                                                                     ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-[Router] Agent 'texas agent' similarity: 0.059
-[Router] Agent 'europe agent' similarity: 0.083
-[Router] Agent 'math agent' similarity: 0.130
-[Router] Best agent: math agent (score=0.130)
+
+╔═════════════════════════════════════════════════[ Routing Decision ]═════════════════════════════════════════════════╗
+║ Agent: math agent (score: 0.130)                                                                                     ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
 ╔══════════════════════════════════════════════[ Routed Agent Response ]═══════════════════════════════════════════════╗
 ║ It will take 40 days to complete 20 stories.                                                                         ║
@@ -80,6 +78,6 @@
 ║ routing is based on semantic similarity between the user's intent and each agent's expertise.                        ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-real	0m29.561s
-user	0m2.777s
-sys	0m0.129s
+real	0m29.880s
+user	0m2.946s
+sys	0m0.185s

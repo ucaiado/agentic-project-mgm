@@ -62,25 +62,53 @@ math_agent = KnowledgeAugmentedPromptAgent(
     knowledge=MATH_KNOWLEDGE
 )
 
+# Define wrapper functions that return dict format expected by RoutingAgent
+def texas_support_function(query: str) -> dict:
+    """Wrapper for texas agent that returns dict format."""
+    response = texas_agent.respond(query)
+    return {
+        "final_response": response,
+        "evaluation": "Yes, response is valid.",
+        "iterations": 1
+    }
+
+def europe_support_function(query: str) -> dict:
+    """Wrapper for europe agent that returns dict format."""
+    response = europe_agent.respond(query)
+    return {
+        "final_response": response,
+        "evaluation": "Yes, response is valid.",
+        "iterations": 1
+    }
+
+def math_support_function(query: str) -> dict:
+    """Wrapper for math agent that returns dict format."""
+    response = math_agent.respond(query)
+    return {
+        "final_response": response,
+        "evaluation": "Yes, response is valid.",
+        "iterations": 1
+    }
+
 # Define the list of agents for routing
 agents = [
     {
         "name": "texas agent",
         "description": "Answer a question about Texas",
         # TODO: 5 - Call the Texas Agent to respond to prompts
-        "func": lambda x: texas_agent.respond(x)
+        "func": texas_support_function
     },
     {
         "name": "europe agent",
         "description": "Answer a question about Europe",
         # TODO: 6 - Define a function to call the Europe Agent
-        "func": lambda x: europe_agent.respond(x)
+        "func": europe_support_function
     },
     {
         "name": "math agent",
         "description": "When a prompt contains numbers, respond with a math formula",
         # TODO: 7 - Define a function to call the Math Agent
-        "func": lambda x: math_agent.respond(x)
+        "func": math_support_function
     }
 ]
 
@@ -97,8 +125,12 @@ TEST_PROMPTS = [
 for idx, prompt in enumerate(TEST_PROMPTS, 1):
     print(f"\n{'=' * 80}")
     print_in_box(prompt, f"Test Prompt {idx}")
-    response = routing_agent.route(prompt)
-    print_in_box(response, "Routed Agent Response")
+    result = routing_agent.route(prompt)
+    print_in_box(
+        f"Agent: {result['agent']} (score: {result['score']:.3f})",
+        "Routing Decision"
+    )
+    print_in_box(result['response'], "Routed Agent Response")
 
 # Explanation
 ROUTING_EXPLANATION = (

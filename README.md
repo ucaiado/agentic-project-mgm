@@ -11,8 +11,14 @@ This project is part of the [Agentic AI Nanodegree](https://www.udacity.com/cour
 
 
 ### Install
-To set up your environment to run the code in this repository, start by
- installing Docker and Make in your machine. Then, run the following command
+To set up your environment to run the code in this repository, first create a
+ `.env` file in the project root with your OpenAI API key:
+
+```shell
+OPENAI_API_KEY=your_api_key_here
+```
+
+Then install Docker and Make in your machine and build the Docker image:
 
 ```shell
 $ make docker-build
@@ -97,6 +103,21 @@ For detailed project overview, see `docs/project_overview.md`.
 - **Observations:** More specific prompt produced concrete deliverables.
   Routing correctly identified feature-oriented work for Program Manager.
   Output quality significantly improved with focused objective.
+
+**Prompt 3: "Create a comprehensive project plan for the Email Router product
+including user stories, key features, and development tasks"**
+
+- **Steps Generated:** 3 focused steps (User Stories, Features, Tasks)
+- **Primary Agents:** Product Manager (1 step), Program Manager (1 step),
+  Development Engineer (1 step) - balanced distribution across all three agents
+- **Output Characteristics:** Complete project plan with 4 numbered user
+  stories, 6 numbered features, and 6 numbered development tasks. All outputs
+  specific to Email Router (SMTP, IMAP, LLM classifiers, vector DB, RAG
+  system). Evaluation loops completed in 1-2 iterations per step.
+- **Observations:** Imperative prompt with explicit scope produced optimal
+  results. Positive, focused agent descriptions improved routing accuracy.
+  Knowledge augmentation with product spec ensured Email Router specificity.
+  Restrictive action planning prevented scope creep.
 
 
 ### License

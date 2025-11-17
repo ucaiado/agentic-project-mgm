@@ -14,6 +14,6 @@
 ║ domain-specific applications where you want to control exactly what information the agent can access.                ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-real	0m3.785s
-user	0m1.822s
-sys	0m0.149s
+real	0m3.111s
+user	0m1.756s
+sys	0m0.122s

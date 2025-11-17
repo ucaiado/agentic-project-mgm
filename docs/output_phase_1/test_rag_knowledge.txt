@@ -14,10 +14,10 @@ Querying RAG system with prompt: 'What is the podcast that Clara hosts about?'
 
 ╔══════════════════════════════════════════════════[ Agent Response ]══════════════════════════════════════════════════╗
 ║ Dear students,                                                                                                       ║
-║ The podcast that Clara hosts is called "Crosscurrents." It is a show that explores the intersection of science,      ║
-║ culture, and ethics. Each week, Clara interviews a diverse range of individuals, including researchers, engineers,   ║
-║ artists, and activists, covering topics such as brain-computer interfaces, neuroplasticity, climate migration, LLM   ║
-║ prompt engineering, decentralized identity, and indigenous knowledge systems.                                        ║
+║ The podcast that Clara hosts is called "Crosscurrents." It explores the intersection of science, culture, and ethics ║
+║ by interviewing researchers, engineers, artists, and activists on a wide range of topics. These topics include       ║
+║ brain-computer interfaces, neuroplasticity, climate migration, LLM prompt engineering, decentralized identity,       ║
+║ indigenous knowledge systems, and more.                                                                              ║
 ║ Best regards,                                                                                                        ║
 ║ [Your Name]                                                                                                          ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
@@ -34,6 +34,6 @@ Querying RAG system with prompt: 'What is the podcast that Clara hosts about?'
 ║ relevant chunk is sent to the LLM for answering the question.                                                        ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 
-real	0m9.856s
-user	0m2.202s
-sys	0m0.168s
+real	0m8.289s
+user	0m2.164s
+sys	0m0.108s

@@ -417,15 +417,15 @@ class EvaluationAgent:
 
         # TODO: 2 - Set loop to iterate up to the maximum number of interactions
         for i in range(self.max_interactions):
-            print(f"\n--- Interaction {i+1} ---")
+            # print(f"\n--- Interaction {i+1} ---")
 
-            print(" Step 1: Worker agent generates a response to the prompt")
-            print(f"Prompt:\n{prompt_to_evaluate}")
+            # Step 1: Worker agent generates a response to the prompt
+            # print(f"Prompt:\n{prompt_to_evaluate}")
             # TODO: 3 - Obtain a response from the worker agent
             response_from_worker = self.worker_agent.respond(prompt_to_evaluate)
-            print(f"Worker Agent Response:\n{response_from_worker}")
+            # print(f"Worker Agent Response:\n{response_from_worker}")
 
-            print(" Step 2: Evaluator agent judges the response")
+            # Step 2: Evaluator agent judges the response
             # TODO: 4 - Insert evaluation criteria here
             eval_prompt = (
                 f"Does the following answer: {response_from_worker}\n"
@@ -444,14 +444,14 @@ class EvaluationAgent:
                 temperature=TemperatureSetting.DETERMINISTIC
             )
             evaluation = response.choices[0].message.content.strip()
-            print(f"Evaluator Agent Evaluation:\n{evaluation}")
+            # print(f"Evaluator Agent Evaluation:\n{evaluation}")
 
-            print(" Step 3: Check if evaluation is positive")
+            # Step 3: Check if evaluation is positive
             if evaluation.lower().startswith("yes"):
-                print("✅ Final solution accepted.")
+                # print("[EvaluationAgent] Final solution accepted.")
                 break
             else:
-                print(" Step 4: Generate instructions to correct the response")
+                # Step 4: Generate instructions to correct the response
                 instruction_prompt = (
                     f"Provide instructions to fix an answer based on these "
                     f"reasons why it is incorrect: {evaluation}"
@@ -468,9 +468,9 @@ class EvaluationAgent:
                     temperature=TemperatureSetting.DETERMINISTIC
                 )
                 instructions = response.choices[0].message.content.strip()
-                print(f"Instructions to fix:\n{instructions}")
+                # print(f"Instructions to fix:\n{instructions}")
 
-                print(" Step 5: Send feedback to worker agent for refinement")
+                # Step 5: Send feedback to worker agent for refinement
                 prompt_to_evaluate = (
                     f"The original prompt was: {initial_prompt}\n"
                     f"The response to that prompt was: {response_from_worker}\n"
@@ -478,6 +478,7 @@ class EvaluationAgent:
                     f"Make only these corrections, do not alter content validity: "
                     f"{instructions}"
                 )
+                # Loop continues with updated prompt_to_evaluate
 
         # TODO: 7 - Return a dictionary containing the final response,
         # evaluation, and number of iterations
@@ -531,7 +532,7 @@ class RoutingAgent:
         embedding = response.data[0].embedding
         return embedding
 
-    def route(self, user_input: str) -> str:
+    def route(self, user_input: str) -> dict:
         """
         Route user prompt to the most appropriate agent based on similarity.
 
@@ -539,7 +540,8 @@ class RoutingAgent:
             user_input (str): User's input prompt.
 
         Returns:
-            str: Response from the selected agent.
+            dict: Contains 'response', 'agent', 'score', 'evaluation_iterations',
+                  and 'evaluation_success'.
         """
         # TODO: 3 - Define a method to route user prompts to the appropriate agent
         # TODO: 4 - Compute the embedding of the user input prompt
@@ -558,7 +560,7 @@ class RoutingAgent:
             similarity = np.dot(input_emb, agent_emb) / (
                 np.linalg.norm(input_emb) * np.linalg.norm(agent_emb)
             )
-            print(f"[Router] Agent '{agent['name']}' similarity: {similarity:.3f}")
+            # print(f"[Router] Agent '{agent['name']}' similarity: {similarity:.3f}")
 
             # TODO: 6 - Select the best agent based on similarity score
             if similarity > best_score:
@@ -566,10 +568,25 @@ class RoutingAgent:
                 best_agent = agent
 
         if best_agent is None:
-            return "Sorry, no suitable agent could be selected."
+            return {
+                "response": "Sorry, no suitable agent could be selected.",
+                "agent": None,
+                "score": None,
+                "evaluation_iterations": None,
+                "evaluation_success": False
+            }
 
-        print(f"[Router] Best agent: {best_agent['name']} (score={best_score:.3f})")
-        return best_agent["func"](user_input)
+        # Call the agent's support function (returns evaluation result dict)
+        eval_result = best_agent["func"](user_input)
+
+        # Return comprehensive routing and evaluation info
+        return {
+            "response": eval_result["final_response"],
+            "agent": best_agent['name'],
+            "score": best_score,
+            "evaluation_iterations": eval_result["iterations"],
+            "evaluation_success": eval_result["evaluation"].lower().startswith("yes")
+        }
 
 
 # ActionPlanningAgent class definition

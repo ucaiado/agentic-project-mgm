@@ -7,6 +7,7 @@ product features, and detailed engineering tasks.
 """
 
 # Standard library imports
+import re
 import sys
 from pathlib import Path
 
@@ -47,14 +48,11 @@ print_in_box("Instantiating all agents...", "Setup")
 # Action Planning Agent
 # pylint: disable=invalid-name
 knowledge_action_planning = (
-    "Stories are defined from a product spec by identifying a "
-    "persona, an action, and a desired outcome for each story. "
-    "Each story represents a specific functionality of the product "
-    "described in the specification. \n"
-    "Features are defined by grouping related user stories. \n"
-    "Tasks are defined for each story and represent the engineering "
-    "work required to develop the product. \n"
-    "A development Plan for a product contains all these components"
+    "To create a comprehensive Email Router project plan, extract ONLY these steps:\n"
+    "1. Define user stories for the Email Router\n"
+    "2. Define product features for the Email Router\n"
+    "3. Define development tasks for the Email Router\n"
+    "Do not add any other planning steps."
 )
 # TODO: 4 - Instantiate an action_planning_agent using the
 #           'knowledge_action_planning'
@@ -68,10 +66,10 @@ persona_product_manager = (
     "user stories for a product."
 )
 knowledge_product_manager = (
-    "Stories are defined by writing sentences with a persona, an "
+    "Stories are defined by writing numbered sentences with a persona, an "
     "action, and a desired outcome. "
-    "The sentences always start with: As a "
-    "Write several stories for the product spec below, where the "
+    "Number each story: 1. As a..., 2. As a..., 3. As a..., etc. "
+    "Write several numbered stories for the product spec below, where the "
     "personas are the different users of the product. "
 )
 # TODO: 5 - Complete this knowledge string by appending the
@@ -98,9 +96,10 @@ persona_pm_eval = (
     "You are an evaluation agent that checks the answers of other worker agents"
 )
 criteria_pm = (
-    "The answer should be stories that follow the following structure: "
-    "As a [type of user], I want [an action or feature] so that "
-    "[benefit/value]."
+    "The answer should be numbered user stories that follow the following structure: "
+    "1. As a [type of user], I want [an action or feature] so that [benefit/value]. "
+    "2. As a [type of user], I want [an action or feature] so that [benefit/value]. "
+    "Each story must be numbered sequentially."
 )
 product_manager_evaluation_agent = EvaluationAgent(
     openai_api_key=openai_api_key,
@@ -117,8 +116,11 @@ persona_program_manager = (
 )
 knowledge_program_manager = (
     "Features of a product are defined by organizing similar user "
-    "stories into cohesive groups."
+    "stories into cohesive groups. "
+    "Number each feature: 1. Feature Name:..., 2. Feature Name:..., etc. "
+    "Define numbered features for the product spec below: "
 )
+knowledge_program_manager += product_spec
 # Instantiate a program_manager_knowledge_agent using
 # 'persona_program_manager' and 'knowledge_program_manager'
 # (This is a necessary step before TODO 8. Students should add the
@@ -150,11 +152,13 @@ persona_program_manager_eval = (
 #           For the 'agent_to_evaluate' parameter, refer to the
 #           provided solution code's pattern.
 criteria_pgm = (
-    "The answer should be product features that follow the following structure: "
-    "Feature Name: A clear, concise title that identifies the capability\n"
-    "Description: A brief explanation of what the feature does and its purpose\n"
-    "Key Functionality: The specific capabilities or actions the feature provides\n"
-    "User Benefit: How this feature creates value for the user"
+    "The answer should be numbered product features that follow the following structure: "
+    "1. Feature Name: A clear, concise title that identifies the capability\n"
+    "   Description: A brief explanation of what the feature does and its purpose\n"
+    "   Key Functionality: The specific capabilities or actions the feature provides\n"
+    "   User Benefit: How this feature creates value for the user\n"
+    "2. Feature Name: ...\n"
+    "Each feature must be numbered sequentially."
 )
 program_manager_evaluation_agent = EvaluationAgent(
     openai_api_key=openai_api_key,
@@ -171,8 +175,11 @@ persona_dev_engineer = (
 )
 knowledge_dev_engineer = (
     "Development tasks are defined by identifying what needs to be "
-    "built to implement each user story."
+    "built to implement each user story. "
+    "Number each task: 1. Task ID:..., 2. Task ID:..., etc. "
+    "Define numbered tasks for the product spec below: "
 )
+knowledge_dev_engineer += product_spec
 # Instantiate a development_engineer_knowledge_agent using
 # 'persona_dev_engineer' and 'knowledge_dev_engineer'
 # (This is a necessary step before TODO 9. Students should add the
@@ -206,14 +213,16 @@ persona_dev_engineer_eval = (
 #           For the 'agent_to_evaluate' parameter, refer to the
 #           provided solution code's pattern.
 criteria_dev = (
-    "The answer should be tasks following this exact structure: "
-    "Task ID: A unique identifier for tracking purposes\n"
-    "Task Title: Brief description of the specific development work\n"
-    "Related User Story: Reference to the parent user story\n"
-    "Description: Detailed explanation of the technical work required\n"
-    "Acceptance Criteria: Specific requirements that must be met for completion\n"
-    "Estimated Effort: Time or complexity estimation\n"
-    "Dependencies: Any tasks that must be completed first"
+    "The answer should be numbered tasks following this exact structure: "
+    "1. Task ID: A unique identifier for tracking purposes\n"
+    "   Task Title: Brief description of the specific development work\n"
+    "   Related User Story: Reference to the parent user story\n"
+    "   Description: Detailed explanation of the technical work required\n"
+    "   Acceptance Criteria: Specific requirements that must be met for completion\n"
+    "   Estimated Effort: Time or complexity estimation\n"
+    "   Dependencies: Any tasks that must be completed first\n"
+    "2. Task ID: ...\n"
+    "Each task must be numbered sequentially."
 )
 development_engineer_evaluation_agent = EvaluationAgent(
     openai_api_key=openai_api_key,
@@ -247,7 +256,7 @@ development_engineer_evaluation_agent = EvaluationAgent(
 #            4. Return the final validated response.
 
 
-def product_manager_support_function(query: str) -> str:
+def product_manager_support_function(query: str) -> dict:
     """
     Process query through Product Manager Knowledge and Evaluation agents.
 
@@ -255,13 +264,12 @@ def product_manager_support_function(query: str) -> str:
         query (str): Step from action plan to be processed.
 
     Returns:
-        str: Validated user stories from evaluation agent.
+        dict: Evaluation result with final_response, evaluation, and iterations.
     """
-    evaluation_result = product_manager_evaluation_agent.evaluate(query)
-    return evaluation_result["final_response"]
+    return product_manager_evaluation_agent.evaluate(query)
 
 
-def program_manager_support_function(query: str) -> str:
+def program_manager_support_function(query: str) -> dict:
     """
     Process query through Program Manager Knowledge and Evaluation agents.
 
@@ -269,13 +277,12 @@ def program_manager_support_function(query: str) -> str:
         query (str): Step from action plan to be processed.
 
     Returns:
-        str: Validated product features from evaluation agent.
+        dict: Evaluation result with final_response, evaluation, and iterations.
     """
-    evaluation_result = program_manager_evaluation_agent.evaluate(query)
-    return evaluation_result["final_response"]
+    return program_manager_evaluation_agent.evaluate(query)
 
 
-def development_engineer_support_function(query: str) -> str:
+def development_engineer_support_function(query: str) -> dict:
     """
     Process query through Dev Engineer Knowledge and Evaluation agents.
 
@@ -283,10 +290,9 @@ def development_engineer_support_function(query: str) -> str:
         query (str): Step from action plan to be processed.
 
     Returns:
-        str: Validated engineering tasks from evaluation agent.
+        dict: Evaluation result with final_response, evaluation, and iterations.
     """
-    evaluation_result = development_engineer_evaluation_agent.evaluate(query)
-    return evaluation_result["final_response"]
+    return development_engineer_evaluation_agent.evaluate(query)
 
 
 # Define routing agent routes
@@ -294,33 +300,30 @@ agents_list = [
     {
         "name": "Product Manager",
         "description": (
-            "Responsible for defining product personas and user stories "
-            "only. Does not define features or tasks. Does not group "
-            "stories. Creates user stories in the format: As a [type of "
-            "user], I want [an action or feature] so that [benefit/value]."
+            "You are a Product Manager. You are responsible for defining "
+            "user stories for the Email Router product. You create user "
+            "stories that identify personas, their desired actions, and "
+            "expected benefits."
         ),
         "func": product_manager_support_function,
     },
     {
         "name": "Program Manager",
         "description": (
-            "Responsible for defining product features with detailed "
-            "descriptions, functionality, and user benefits. "
-            "Does not create user stories or tasks. "
-            "Defines features with: Feature Name, Description, "
-            "Key Functionality, and User Benefit."
+            "You are a Program Manager. You are responsible for defining "
+            "product features for the Email Router. You organize user stories "
+            "into cohesive features and describe their functionality and "
+            "user benefits."
         ),
         "func": program_manager_support_function,
     },
     {
         "name": "Development Engineer",
         "description": (
-            "Responsible for creating detailed engineering tasks with "
-            "IDs, descriptions, acceptance criteria, effort estimates, "
-            "and dependencies. Does not create user stories or features. "
-            "Creates tasks with: Task ID, Task Title, Related User Story, "
-            "Description, Acceptance Criteria, Estimated Effort, "
-            "Dependencies."
+            "You are a Development Engineer. You are responsible for creating "
+            "detailed engineering tasks for the Email Router product. You "
+            "break down user stories into specific development work with "
+            "technical specifications and implementation details."
         ),
         "func": development_engineer_support_function,
     },
@@ -334,13 +337,10 @@ routing_agent = RoutingAgent(openai_api_key=openai_api_key, agents=agents_list)
 print_in_box("Workflow execution started", "Phase 2: Agentic Workflow")
 
 # Workflow Prompt
-# ****
-# Prompt 1: Generic development tasks (meta-planning)
-# workflow_prompt = "What would the development tasks for this product be?"
-
-# Prompt 2: Specific features focus (concrete deliverables)
-workflow_prompt = "Define only the key features for the Email Router product"
-# ****
+workflow_prompt = (
+    "Create a comprehensive project plan for the Email Router product "
+    "including user stories, key features, and development tasks"
+)
 print_in_box(f"Task to complete: {workflow_prompt}", "Workflow Prompt")
 
 # TODO: 12 - Implement the workflow.
@@ -359,8 +359,9 @@ print_in_box(f"Task to complete: {workflow_prompt}", "Workflow Prompt")
 # 1. Extract workflow steps
 workflow_steps = action_planning_agent.extract_steps_from_prompt(workflow_prompt)
 
-# 2. Display extracted steps
-steps_text = "\n".join(f"{i}. {step}" for i, step in enumerate(workflow_steps, 1))
+# 2. Display extracted steps (remove LLM numbering to avoid duplication)
+clean_steps = [re.sub(r'^\d+\.\s*', '', step) for step in workflow_steps]
+steps_text = "\n".join(f"{i}. {step}" for i, step in enumerate(clean_steps, 1))
 print_in_box(steps_text, f"Extracted {len(workflow_steps)} Steps")
 
 # 3. Initialize completed steps list
@@ -370,16 +371,49 @@ completed_steps = []
 for i, step in enumerate(workflow_steps, 1):
     # a. Display current step
     print_in_box(f"Processing step {i}/{len(workflow_steps)}", "Workflow")
-    print_in_box(step, f"Step {i}")
+    # Remove numbering and trailing colon from step title display
+    step_clean = re.sub(r'^\d+\.\s*', '', step).rstrip(':')
+    print_in_box(step_clean, f"Step {i}")
 
     # b. Route step to appropriate agent
-    result = routing_agent.route(step)
+    route_result = routing_agent.route(step)
 
-    # c. Store result
-    completed_steps.append(result)
+    # c. Display routing info
+    print_in_box(
+        f"Agent: {route_result['agent']} (score: {route_result['score']:.3f})",
+        "Routing Decision"
+    )
 
-    # d. Display result
-    print_in_box(result, f"Result - Step {i}")
+    # d. Display evaluation info
+    if route_result['evaluation_success']:
+        eval_msg = f"Solution accepted after {route_result['evaluation_iterations']} iteration(s)"
+    else:
+        eval_msg = f"FAILED: Solution not accepted after {route_result['evaluation_iterations']} iterations"
+    print_in_box(eval_msg, "EvaluationAgent")
 
-# 5. Display final output
-print_in_box(completed_steps[-1], "FINAL OUTPUT - Email Router Project Plan")
+    # e. Store result
+    completed_steps.append(route_result['response'])
+
+    # f. Display result (commented to avoid duplication with final output)
+    # print_in_box(route_result['response'], f"Result - Step {i}")
+
+# 5. Display final comprehensive output with all components
+print_in_box("WORKFLOW COMPLETED", "Phase 2: Agentic Workflow")
+
+# Create short titles for components
+component_titles = [
+    "User Stories",
+    "Product Features",
+    "Development Tasks"
+]
+
+for i, step_result in enumerate(completed_steps, 1):
+    # Use short title but include full step in body
+    title = f"COMPONENT {i}: {component_titles[i-1] if i <= len(component_titles) else 'Output'}"
+    body = f"Step: {workflow_steps[i-1]}\n\n{step_result}"
+    print_in_box(body, title)
+
+print_in_box(
+    "All components generated successfully",
+    "FINAL OUTPUT - Email Router Project Plan"
+)

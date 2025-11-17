@@ -13,7 +13,7 @@ services:
       - ./docs:/app/docs
       - ./.pylintrc:/app/.pylintrc
       # Map .env from parent directory
-      - ../.env:/app/.env:ro
+      - .env:/app/.env:ro
     environment:
       - PYTHONPATH=/app
     stdin_open: true

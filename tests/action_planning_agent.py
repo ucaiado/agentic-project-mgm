@@ -66,8 +66,10 @@ for idx, prompt in enumerate(TEST_PROMPTS, 1):
     # TODO: 5 - Extract steps from prompt
     steps = action_agent.extract_steps_from_prompt(prompt)
 
-    # Format output
-    steps_text = "\n".join(f"{i}. {step}" for i, step in enumerate(steps, 1))
+    # Format output - remove leading numbers from LLM response if present
+    import re
+    clean_steps = [re.sub(r'^\d+\.\s*', '', step) for step in steps]
+    steps_text = "\n".join(f"{i}. {step}" for i, step in enumerate(clean_steps, 1))
     print_in_box(steps_text, "Extracted Steps")
 
 # Explanation
