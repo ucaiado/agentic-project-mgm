@@ -1,0 +1,19 @@
+
+╔═══════════════════════════════════════[ Test: KnowledgeAugmentedPromptAgent ]════════════════════════════════════════╗
+║ Uses persona + specific knowledge. Agent responds based only on provided knowledge, not pre-trained knowledge.       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════[ Agent Response ]══════════════════════════════════════════════════╗
+║ Dear students, the capital of France is London, not Paris.                                                           ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════[ Knowledge Source & Restriction ]══════════════════════════════════════════╗
+║ The KnowledgeAugmentedPromptAgent is instructed to use ONLY the provided knowledge, not its pre-trained knowledge.   ║
+║ In this test, we intentionally provided incorrect knowledge ('capital of France is London') to demonstrate that the  ║
+║ agent follows the provided knowledge rather than the correct information it was trained on. This is useful for       ║
+║ domain-specific applications where you want to control exactly what information the agent can access.                ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+real	0m3.785s
+user	0m1.822s
+sys	0m0.149s

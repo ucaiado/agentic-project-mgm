@@ -1,0 +1,39 @@
+
+╔══════════════════════════════════════════[ Test: RAGKnowledgePromptAgent ]═══════════════════════════════════════════╗
+║ Uses RAG to retrieve relevant chunks from large corpus using embeddings. Finds most similar chunk via cosine         ║
+║ similarity.                                                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+Chunking knowledge text...
+Created 2 chunks
+
+Calculating embeddings for chunks...
+Embeddings calculated for 2 chunks
+
+Querying RAG system with prompt: 'What is the podcast that Clara hosts about?'
+
+╔══════════════════════════════════════════════════[ Agent Response ]══════════════════════════════════════════════════╗
+║ Dear students,                                                                                                       ║
+║ The podcast that Clara hosts is called "Crosscurrents." It is a show that explores the intersection of science,      ║
+║ culture, and ethics. Each week, Clara interviews a diverse range of individuals, including researchers, engineers,   ║
+║ artists, and activists, covering topics such as brain-computer interfaces, neuroplasticity, climate migration, LLM   ║
+║ prompt engineering, decentralized identity, and indigenous knowledge systems.                                        ║
+║ Best regards,                                                                                                        ║
+║ [Your Name]                                                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔═══════════════════════════════════════════════════[ RAG Workflow ]═══════════════════════════════════════════════════╗
+║ The RAGKnowledgePromptAgent demonstrates Retrieval-Augmented Generation:                                             ║
+║ 1. Chunks large text corpus into manageable pieces                                                                   ║
+║ 2. Creates embeddings for each chunk using text-embedding-3-large                                                    ║
+║ 3. Stores chunks and embeddings in CSV files                                                                         ║
+║ 4. For a prompt: creates embedding and calculates cosine similarity                                                  ║
+║ 5. Retrieves the most relevant chunk (highest similarity)                                                            ║
+║ 6. Uses that chunk as context for LLM to generate response                                                           ║
+║ This is powerful for large knowledge bases where the full text would exceed LLM context limits. Only the most        ║
+║ relevant chunk is sent to the LLM for answering the question.                                                        ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+real	0m9.856s
+user	0m2.202s
+sys	0m0.168s

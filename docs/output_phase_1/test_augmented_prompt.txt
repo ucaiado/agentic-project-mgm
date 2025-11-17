@@ -1,0 +1,22 @@
+
+╔════════════════════════════════════════════[ Test: AugmentedPromptAgent ]════════════════════════════════════════════╗
+║ Adds system prompt with persona to guide LLM behavior. Persona defines role and response style.                      ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔══════════════════════════════════════════════════[ Agent Response ]══════════════════════════════════════════════════╗
+║ Dear students,                                                                                                       ║
+║ The capital of France is Paris.                                                                                      ║
+║ Sincerely,                                                                                                           ║
+║ Your professor                                                                                                       ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════[ Knowledge Source & Persona Effect ]═════════════════════════════════════════╗
+║ The AugmentedPromptAgent uses the same general knowledge from the underlying LLM model as DirectPromptAgent, but     ║
+║ adds a system prompt that defines a persona. The persona ('college professor') shapes how the response is formatted  ║
+║ and delivered, instructing the agent to start answers with 'Dear students,'. This demonstrates how system prompts    ║
+║ can control response style without changing the factual content.                                                     ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+real	0m3.865s
+user	0m1.828s
+sys	0m0.124s
